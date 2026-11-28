@@ -129,7 +129,7 @@ export default function Hero({ locale, featuredTours }) {
     : null;
 
   return (
-    <section className="hero relative min-h-[450px] md:min-h-[500px] lg:min-h-[550px] overflow-hidden">
+    <section className="hero relative min-h-[550px] md:min-h-[650px] lg:min-h-[700px] overflow-hidden">
       {/* Background Images */}
       {slides.map((s, index) => (
         <div
@@ -155,7 +155,7 @@ export default function Hero({ locale, featuredTours }) {
 
       {/* Content */}
       <div className="relative z-10 container mx-auto px-4 lg:px-8 h-full flex items-center">
-        <div className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center w-full py-12 md:py-14">
+        <div className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center w-full py-16 md:py-20">
           <div className="max-w-2xl">
             {/* Subtitle / tagline badge */}
             {slideSubtitle && (

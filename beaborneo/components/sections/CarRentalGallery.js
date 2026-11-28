@@ -118,12 +118,12 @@ export default function CarRentalGallery({ locale, images }) {
           <div className="absolute right-0 top-0 bottom-0 w-20 bg-gradient-to-l from-white to-transparent pointer-events-none" />
         </div>
 
-        {/* Hint text */}
+        {/* Hint text
         <p className="text-center text-sm text-gray-500 mt-6">
           {locale === 'en' 
-            ? 'Hover to pause • Scroll to explore'
+            ? 'Happy Customer, '
             : 'Hover untuk jeda • Tatal untuk meneroka'}
-        </p>
+        </p> */}
       </div>
 
       <style jsx>{`

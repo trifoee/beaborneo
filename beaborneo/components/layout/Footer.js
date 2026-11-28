@@ -1,4 +1,4 @@
-import Link from 'next/link';
+﻿import Link from 'next/link';
 import Image from 'next/image';
 import { t } from '@/lib/i18n';
 import { getContactInfo } from '@/lib/sanity.queries';
@@ -9,7 +9,7 @@ const fallbackDescription = {
 };
 
 const fallbackSocialLinks = [
-  { name: 'Facebook', href: 'https://facebook.com/beaborneotravel', icon: 'facebook' },
+  { name: 'Facebook', href: 'https://www.facebook.com/share/1DVtaB5voF/', icon: 'facebook' },
   { name: 'Instagram', href: 'https://instagram.com/beaborneotravel', icon: 'instagram' },
   { name: 'TikTok', href: 'https://tiktok.com/@beaborneotravel', icon: 'tiktok' },
   { name: 'WhatsApp', href: 'https://wa.me/60182103921', icon: 'whatsapp' },
@@ -43,14 +43,44 @@ export default async function Footer({ locale }) {
     fallbackContact.address.en;
 
   // Build social links: prefer CMS data, map icon name from platform, else use fallback
-  const socialLinks =
-    Array.isArray(contactInfo?.socialLinks) && contactInfo.socialLinks.length > 0
-      ? contactInfo.socialLinks.map((s) => ({
+  const normalizeIconName = (platform) => {
+    if (!platform) return 'facebook';
+    const normalized = platform.toLowerCase().trim().replace(/[_\s-]/g, '');
+    const iconMap = {
+      facebook: 'facebook',
+      instagram: 'instagram',
+      tiktok: 'tiktok',
+      whatsapp: 'whatsapp',
+    };
+    return iconMap[normalized] || normalized;
+  };
+
+  const socialLinks = (() => {
+    const fallbackLinks = fallbackSocialLinks;
+
+    if (Array.isArray(contactInfo?.socialLinks) && contactInfo.socialLinks.length > 0) {
+      const cmsLinks = contactInfo.socialLinks
+        .filter((s) => s.platform && s.url)
+        .map((s) => ({
           name: s.platform,
           href: s.url,
-          icon: s.platform?.toLowerCase() || 'facebook',
-        }))
-      : fallbackSocialLinks;
+          icon: normalizeIconName(s.platform),
+        }));
+      
+      const mergedLinks = [...cmsLinks];
+      const existingPlatforms = new Set(cmsLinks.map((link) => normalizeIconName(link.name)));
+      
+      fallbackLinks.forEach((fallback) => {
+        if (!existingPlatforms.has(fallback.icon)) {
+          mergedLinks.push(fallback);
+        }
+      });
+      
+      console.log('Footer socialLinks:', mergedLinks);
+      return mergedLinks;
+    }
+    return fallbackLinks;
+  })();
 
   const quickLinks = [
     { label: t(locale, 'navigation.home'), href: `/${locale}` },
