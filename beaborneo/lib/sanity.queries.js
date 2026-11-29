@@ -86,7 +86,7 @@ export const tourBySlugQuery = `
  * All tour slugs — for generateStaticParams.
  */
 export const allTourSlugsQuery = `
-  *[_type == "tour"]{ "slug": slug.current }
+  *[_type == "tour"]{ "slug": slug.current, _updatedAt }
 `;
 
 /**

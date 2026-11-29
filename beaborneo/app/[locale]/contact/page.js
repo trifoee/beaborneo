@@ -5,7 +5,10 @@
  * TODO: Replace hardcoded content with CMS data when Sanity is integrated
  */
 
-import { generateMetadata as generateSeoMetadata } from '@/lib/seo';
+import { generateMetadata as generateSeoMetadata, siteConfig } from '@/lib/seo';
+import { generateOrganizationSchema } from '@/lib/seo-schemas';
+import StructuredData from '@/components/seo/StructuredData';
+import Breadcrumbs from '@/components/seo/Breadcrumbs';
 import { getLocalizedValue } from '@/lib/i18n';
 import ContactForm from '@/components/sections/ContactForm';
 import { getContactInfo } from '@/lib/sanity.queries';
@@ -37,7 +40,7 @@ const contactContent = {
     },
     email: {
       label: { en: 'Email', ms: 'Emel', id: 'Email' },
-      value: 'beaborneo@gmail.com',
+      value: 'contact@beaborneo.com',
     },
     hours: {
       label: { en: 'Office Hours', ms: 'Waktu Operasi', id: 'Jam Operasional' },
@@ -69,6 +72,7 @@ export async function generateMetadata({ params }) {
     description: contactContent.seo.description,
     locale,
     path: '/contact',
+    pageType: 'contact',
   });
 }
 
@@ -81,6 +85,21 @@ export default async function ContactPage({ params }) {
   } catch (err) {
     console.error('Failed to fetch contact info from Sanity:', err);
   }
+
+  // Generate structured data
+  const organizationSchema = generateOrganizationSchema(locale);
+
+  // Build breadcrumbs
+  const breadcrumbItems = [
+    {
+      label: { en: 'Home', bm: 'Laman Utama' },
+      href: `${siteConfig.baseUrl}/${locale}`,
+    },
+    {
+      label: { en: 'Contact', bm: 'Hubungi' },
+      href: `${siteConfig.baseUrl}/${locale}/contact`,
+    },
+  ];
 
   const email = contactInfo?.email || contactContent.info.email.value;
   const phonePrimary = contactInfo?.phone || contactContent.info.phone.value;
@@ -140,6 +159,12 @@ export default async function ContactPage({ params }) {
 
   return (
     <div className="contact-page">
+      {/* Structured Data for SEO */}
+      <StructuredData data={organizationSchema} identifier="contact" />
+
+      {/* Breadcrumbs */}
+      <Breadcrumbs items={breadcrumbItems} locale={locale} className="container mx-auto px-4 py-4" />
+
       {/* Hero Section */}
       <section className="relative min-h-[50vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-gray-900 via-gray-800 to-[#E31E24]/30" />

@@ -16,7 +16,7 @@ const fallbackSocialLinks = [
 ];
 
 const fallbackContact = {
-  email: 'beaborneo@gmail.com',
+  email: 'contact@beaborneo.com',
   phone: '+60 88 212 982',
   mobile: '+60 18 210 3921',
   address: {
@@ -76,7 +76,6 @@ export default async function Footer({ locale }) {
         }
       });
       
-      console.log('Footer socialLinks:', mergedLinks);
       return mergedLinks;
     }
     return fallbackLinks;
