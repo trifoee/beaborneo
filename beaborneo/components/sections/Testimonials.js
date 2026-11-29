@@ -64,21 +64,21 @@ export default function Testimonials({
   }
 
   return (
-    <section className="testimonials py-12 md:py-16 bg-white">
+    <section className="testimonials py-8 md:py-12 bg-white">
       <div className="container mx-auto px-4 lg:px-8">
         {/* Section Header */}
-        <div className="text-center mb-12">
-          <span className="inline-block px-4 py-1.5 bg-red-50 text-[#E31E24] rounded-full text-sm font-semibold mb-4">
+        <div className="text-center mb-8">
+          <span className="inline-block px-4 py-1.5 bg-red-50 text-[#E31E24] rounded-full text-sm font-semibold mb-3">
             {locale === 'en' ? '• Testimonials' : '• Testimoni'}
           </span>
-          <h2 className="font-heading text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
+          <h2 className="font-heading text-2xl md:text-3xl lg:text-4xl font-bold text-gray-900 mb-3">
             {getLocalizedValue(title, locale)}
           </h2>
         </div>
 
         {/* Testimonials Carousel */}
         <div className="relative">
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {visibleTestimonials.map((testimonial, idx) => {
               const id = testimonial._id || testimonial.name;
               const rating =
@@ -90,7 +90,7 @@ export default function Testimonials({
                 <div
                   key={`${id}-${currentIndex}-${idx}`}
                   className={cn(
-                    "group relative bg-earth-50 rounded-3xl p-8 hover:bg-white hover:shadow-2xl hover:shadow-gray-200/50 transition-all duration-500",
+                    "group relative bg-earth-50 rounded-3xl p-6 hover:bg-white hover:shadow-2xl hover:shadow-gray-200/50 transition-all duration-500",
                     "animate-fade-in-up opacity-0",
                     idx === 0 && "delay-0",
                     idx === 1 && "delay-100",
@@ -98,18 +98,18 @@ export default function Testimonials({
                   )}
                 >
                   {/* Quote Icon */}
-                  <div className="absolute top-8 right-8 w-12 h-12 rounded-full bg-[#E31E24]/10 flex items-center justify-center">
-                    <svg className="w-6 h-6 text-[#E31E24]" fill="currentColor" viewBox="0 0 24 24">
+                  <div className="absolute top-6 right-6 w-10 h-10 rounded-full bg-[#E31E24]/10 flex items-center justify-center">
+                    <svg className="w-5 h-5 text-[#E31E24]" fill="currentColor" viewBox="0 0 24 24">
                       <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
                     </svg>
                   </div>
 
                   {/* Star Rating */}
-                  <div className="flex gap-1 mb-6" aria-label={`${rating} out of 5 stars`}>
+                  <div className="flex gap-1 mb-4" aria-label={`${rating} out of 5 stars`}>
                     {Array.from({ length: 5 }).map((_, i) => (
                       <svg
                         key={i}
-                        className={`w-5 h-5 ${i < rating ? 'text-amber-400' : 'text-gray-200'}`}
+                        className={`w-4 h-4 ${i < rating ? 'text-amber-400' : 'text-gray-200'}`}
                         fill="currentColor"
                         viewBox="0 0 20 20"
                       >
@@ -119,32 +119,32 @@ export default function Testimonials({
                   </div>
 
                   {/* Quote */}
-                  <blockquote className="mb-8">
-                    <p className="text-gray-700 text-lg leading-relaxed">
+                  <blockquote className="mb-6">
+                    <p className="text-gray-700 text-base leading-relaxed">
                       &ldquo;{getLocalizedValue(testimonial.quote, locale)}&rdquo;
                     </p>
                   </blockquote>
 
                   {/* Author */}
-                  <div className="flex items-center gap-4">
+                  <div className="flex items-center gap-3">
                     {testimonial.avatarUrl ? (
                       <img
                         src={testimonial.avatarUrl}
                         alt={testimonial.name}
-                        className="w-14 h-14 rounded-full object-cover shadow-lg"
+                        className="w-12 h-12 rounded-full object-cover shadow-lg"
                       />
                     ) : (
-                      <div className="w-14 h-14 rounded-full bg-gradient-to-br from-[#E31E24] to-red-600 flex items-center justify-center text-white font-bold text-xl shadow-lg">
+                      <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#E31E24] to-red-600 flex items-center justify-center text-white font-bold text-lg shadow-lg">
                         {testimonial.name?.charAt(0) || '?'}
                       </div>
                     )}
                     <div>
-                      <div className="font-bold text-gray-900">
+                      <div className="font-bold text-gray-900 text-sm">
                         {testimonial.name}
                       </div>
                       {testimonial.location && (
-                        <div className="text-sm text-gray-500 flex items-center gap-1">
-                          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <div className="text-xs text-gray-500 flex items-center gap-1">
+                          <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                           </svg>
                           {testimonial.location}
@@ -159,7 +159,7 @@ export default function Testimonials({
 
           {/* Navigation Controls - Only show if more testimonials than visible */}
           {pool.length > count && (
-            <div className="flex items-center justify-center gap-2 mt-8">
+            <div className="flex items-center justify-center gap-2 mt-6">
               {/* Slide Indicators */}
               {pool.map((_, index) => (
                 <button

@@ -46,8 +46,18 @@ export function generateOrganizationSchema(locale = 'en') {
     name: getLocalizedValue(org.name, locale),
     description: getLocalizedValue(siteConfig.siteDescription, locale),
     url: ensureHttps(siteConfig.baseUrl),
-    logo: ensureHttps(`${siteConfig.baseUrl}/images/logo.png`),
-    image: ensureHttps(`${siteConfig.baseUrl}/images/logo.png`),
+    logo: {
+      '@type': 'ImageObject',
+      url: ensureHttps(`${siteConfig.baseUrl}/images/logo.png`),
+      width: 600,
+      height: 600,
+    },
+    image: {
+      '@type': 'ImageObject',
+      url: ensureHttps(`${siteConfig.baseUrl}/images/logo.png`),
+      width: 600,
+      height: 600,
+    },
     telephone: org.phone.schemaFormat,
     email: org.email,
     address: {
@@ -479,8 +489,18 @@ export function generateLocalBusinessSchema(locale = 'en', testimonials = null) 
     name: getLocalizedValue(org.name, locale),
     description: getLocalizedValue(siteConfig.siteDescription, locale),
     url: ensureHttps(siteConfig.baseUrl),
-    logo: ensureHttps(`${siteConfig.baseUrl}/images/logo.png`),
-    image: ensureHttps(`${siteConfig.baseUrl}/images/logo.png`),
+    logo: {
+      '@type': 'ImageObject',
+      url: ensureHttps(`${siteConfig.baseUrl}/images/logo.png`),
+      width: 600,
+      height: 600,
+    },
+    image: {
+      '@type': 'ImageObject',
+      url: ensureHttps(`${siteConfig.baseUrl}/images/logo.png`),
+      width: 600,
+      height: 600,
+    },
     telephone: org.phone.schemaFormat,
     email: org.email,
     address: {

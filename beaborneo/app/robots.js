@@ -16,8 +16,6 @@ export default function robots() {
         disallow: [
           '/api/',
           '/backend/',
-          '/_next/static/',
-          '/_next/image',
           '/admin/',
           '/*.json$',
         ],
