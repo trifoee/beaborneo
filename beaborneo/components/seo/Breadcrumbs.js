@@ -46,10 +46,10 @@ export default function Breadcrumbs({ items, locale = 'en', className = '' }) {
       {/* Structured Data for SEO */}
       <StructuredData data={breadcrumbSchema} identifier="breadcrumbs" />
 
-      {/* Visual Breadcrumb Navigation */}
-      <nav
+      {/* Visual Breadcrumb Navigation - COMMENTED OUT */}
+      {/* <nav
         aria-label={locale === 'en' ? 'Breadcrumb' : 'Navigasi Breadcrumb'}
-        className={`breadcrumbs ${className}`}
+        className={`breadcrumbs pt-24 md:pt-28 ${className}`}
       >
         <ol
           className="flex flex-wrap items-center gap-2 text-sm text-gray-600"
@@ -101,7 +101,7 @@ export default function Breadcrumbs({ items, locale = 'en', className = '' }) {
             );
           })}
         </ol>
-      </nav>
+      </nav> */}
     </>
   );
 }
