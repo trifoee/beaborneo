@@ -22,6 +22,5 @@ export default function robots() {
       },
     ],
     sitemap: 'https://www.beaborneo.com/sitemap.xml',
-    host: 'https://www.beaborneo.com',
   };
 }
