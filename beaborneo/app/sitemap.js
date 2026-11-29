@@ -4,7 +4,14 @@ import { getAllTourSlugs } from '@/lib/sanity.queries';
 
 const baseUrl = siteConfig.baseUrl;
 
-const staticRoutes = ['', '/about', '/tours', '/car-rental', '/events', '/contact'];
+const staticRoutes = [
+  { path: '', priority: 1.0, changeFrequency: 'weekly' },
+  { path: '/about', priority: 0.7, changeFrequency: 'monthly' },
+  { path: '/tours', priority: 0.9, changeFrequency: 'weekly' },
+  { path: '/car-rental', priority: 0.7, changeFrequency: 'monthly' },
+  { path: '/events', priority: 0.7, changeFrequency: 'monthly' },
+  { path: '/contact', priority: 0.7, changeFrequency: 'monthly' },
+];
 
 function buildAlternates(path) {
   const languages = {};
@@ -17,23 +24,23 @@ function buildAlternates(path) {
 export default async function sitemap() {
   const staticEntries = locales.flatMap((locale) =>
     staticRoutes.map((route) => ({
-      url: `${baseUrl}/${locale}${route}`,
+      url: `${baseUrl}/${locale}${route.path}`,
       lastModified: new Date(),
-      changeFrequency: route === '' ? 'weekly' : 'monthly',
-      priority: route === '' ? 1 : 0.8,
-      alternates: buildAlternates(route),
+      changeFrequency: route.changeFrequency,
+      priority: route.priority,
+      alternates: buildAlternates(route.path),
     }))
   );
 
   let tourEntries = [];
   try {
     const slugs = await getAllTourSlugs();
-    tourEntries = (slugs || []).flatMap(({ slug }) =>
+    tourEntries = (slugs || []).flatMap(({ slug, _updatedAt }) =>
       locales.map((locale) => ({
         url: `${baseUrl}/${locale}/tours/${slug}`,
-        lastModified: new Date(),
+        lastModified: _updatedAt ? new Date(_updatedAt) : new Date(),
         changeFrequency: 'monthly',
-        priority: 0.7,
+        priority: 0.8,
         alternates: buildAlternates(`/tours/${slug}`),
       }))
     );

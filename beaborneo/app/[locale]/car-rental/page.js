@@ -7,7 +7,14 @@
  * (hero copy, "Why us" cards, CTA) lives in this file.
  */
 
-import { generateMetadata as generateSeoMetadata } from '@/lib/seo';
+import { generateMetadata as generateSeoMetadata, siteConfig } from '@/lib/seo';
+import {
+  generateOrganizationSchema,
+  generateCarRentalProductSchema,
+  generateServiceSchema,
+} from '@/lib/seo-schemas';
+import StructuredData from '@/components/seo/StructuredData';
+import Breadcrumbs from '@/components/seo/Breadcrumbs';
 import { getLocalizedValue } from '@/lib/i18n';
 import { getTransportServices, getCarRentalGallery } from '@/lib/sanity.queries';
 import Button from '@/components/ui/Button';
@@ -216,6 +223,7 @@ export async function generateMetadata({ params }) {
     description: pageContent.seo.description,
     locale,
     path: '/car-rental',
+    pageType: 'car-rental',
   });
 }
 
@@ -255,8 +263,58 @@ export default async function CarRentalPage({ params }) {
   const transfers = transport.privateTransfer || [];
   const privateTours = transport.privateTour || [];
 
+  // Generate structured data schemas
+  const organizationSchema = generateOrganizationSchema(locale);
+
+  // Generate product schemas for vehicles
+  const vehicleSchemas = selfDriveGroups.flatMap((group) =>
+    group.vehicles.map((vehicle) =>
+      generateCarRentalProductSchema(
+        {
+          ...vehicle,
+          name: vehicle.model,
+          dailyRate: vehicle.dailyPrice,
+          category: group.category,
+        },
+        locale
+      )
+    )
+  );
+
+  // Generate service schemas for transfers
+  const transferSchemas = transfers.map((transfer) =>
+    generateServiceSchema(
+      {
+        serviceType: 'Private Transfer',
+        name: transfer.route,
+        price: transfer.dayTimePrice,
+      },
+      locale
+    )
+  );
+
+  // Build breadcrumbs
+  const breadcrumbItems = [
+    {
+      label: { en: 'Home', bm: 'Laman Utama' },
+      href: `${siteConfig.baseUrl}/${locale}`,
+    },
+    {
+      label: { en: 'Car Rental', bm: 'Sewa Kereta' },
+      href: `${siteConfig.baseUrl}/${locale}/car-rental`,
+    },
+  ];
+
   return (
     <div className="car-rental-page">
+      {/* Structured Data for SEO */}
+      <StructuredData
+        data={[organizationSchema, ...vehicleSchemas, ...transferSchemas]}
+        identifier="car-rental"
+      />
+
+      {/* Breadcrumbs */}
+      <Breadcrumbs items={breadcrumbItems} locale={locale} className="container mx-auto px-4 py-4" />
       {/* ── Hero ─────────────────────────────────────────────────── */}
       <section className="relative min-h-[60vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-gray-900 via-gray-800 to-[#E31E24]/30" />
