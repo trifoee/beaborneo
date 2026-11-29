@@ -1,4 +1,10 @@
-import { generateMetadata as generateSeoMetadata, generateOrganizationSchema } from '@/lib/seo';
+import { generateMetadata as generateSeoMetadata } from '@/lib/seo';
+import {
+  generateOrganizationSchema,
+  generateWebsiteSchema,
+  generateAggregateRatingSchema,
+} from '@/lib/seo-schemas';
+import StructuredData from '@/components/seo/StructuredData';
 import Hero from '@/components/sections/Hero';
 import FeaturedTours from '@/components/sections/FeaturedTours';
 import Destinations from '@/components/sections/Destinations';
@@ -32,14 +38,12 @@ export async function generateMetadata({ params }) {
     description: homeContent.seo.description,
     locale,
     path: '',
+    pageType: 'home',
   });
 }
 
 export default async function HomePage({ params }) {
   const { locale } = await params;
-
-  // Generate organization schema for this locale
-  const organizationSchema = generateOrganizationSchema(locale);
 
   let allTours = [];
   let featuredTours = [];
@@ -57,14 +61,24 @@ export default async function HomePage({ params }) {
     console.error('Failed to fetch testimonials for homepage:', err);
   }
 
+  // Generate structured data schemas
+  const organizationSchema = generateOrganizationSchema(locale);
+  const websiteSchema = generateWebsiteSchema(locale);
+  const aggregateRating = generateAggregateRatingSchema(testimonials);
+
+  // Combine organization with rating if available
+  const orgSchemaWithRating = aggregateRating
+    ? { ...organizationSchema, aggregateRating }
+    : organizationSchema;
+
   const toursForGrid = featuredTours.length > 0 ? featuredTours : allTours;
 
   return (
     <>
-      {/* Organization Schema for Google */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+      {/* Structured Data for SEO */}
+      <StructuredData
+        data={[orgSchemaWithRating, websiteSchema]}
+        identifier="home"
       />
 
       <Hero locale={locale} featuredTours={featuredTours} />

@@ -5,7 +5,10 @@
  * TODO: Replace hardcoded content with CMS data when Sanity is integrated
  */
 
-import { generateMetadata as generateSeoMetadata } from '@/lib/seo';
+import { generateMetadata as generateSeoMetadata, siteConfig } from '@/lib/seo';
+import { generateOrganizationSchema } from '@/lib/seo-schemas';
+import StructuredData from '@/components/seo/StructuredData';
+import Breadcrumbs from '@/components/seo/Breadcrumbs';
 import { getLocalizedValue } from '@/lib/i18n';
 import Button from '@/components/ui/Button';
 
@@ -242,14 +245,35 @@ export async function generateMetadata({ params }) {
     description: eventsContent.seo.description,
     locale,
     path: '/events',
+    pageType: 'events',
   });
 }
 
 export default async function EventsPage({ params }) {
   const { locale } = await params;
 
+  // Generate structured data
+  const organizationSchema = generateOrganizationSchema(locale);
+
+  // Build breadcrumbs
+  const breadcrumbItems = [
+    {
+      label: { en: 'Home', bm: 'Laman Utama' },
+      href: `${siteConfig.baseUrl}/${locale}`,
+    },
+    {
+      label: { en: 'Events & Offers', bm: 'Acara & Tawaran' },
+      href: `${siteConfig.baseUrl}/${locale}/events`,
+    },
+  ];
+
   return (
     <div className="events-page">
+      {/* Structured Data for SEO */}
+      <StructuredData data={organizationSchema} identifier="events" />
+
+      {/* Breadcrumbs */}
+      <Breadcrumbs items={breadcrumbItems} locale={locale} className="container mx-auto px-4 py-4" />
       {/* Hero Section */}
       <section className="relative min-h-[60vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-gray-900 via-gray-800 to-[#E31E24]/30" />

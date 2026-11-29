@@ -1,6 +1,9 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import { generateMetadata as generateSeoMetadata } from '@/lib/seo';
+import { generateMetadata as generateSeoMetadata, siteConfig } from '@/lib/seo';
+import { generateOrganizationSchema, generateTourSchema } from '@/lib/seo-schemas';
+import StructuredData from '@/components/seo/StructuredData';
+import Breadcrumbs from '@/components/seo/Breadcrumbs';
 import { t } from '@/lib/i18n';
 import {
   getTourBySlug,
@@ -42,6 +45,28 @@ export async function generateMetadata({ params }) {
 
   if (!tour) return {};
 
+  // Get the lowest price for metadata
+  let lowestPrice = null;
+  if (tour.pricing && tour.pricing.length > 0) {
+    lowestPrice = Math.min(
+      ...tour.pricing.map((p) => p.pricePerPerson || Infinity)
+    );
+    if (lowestPrice === Infinity) lowestPrice = null;
+  }
+
+  // Build metadata for tour detail
+  const metadata = {
+    name: tour.title,
+    duration: tour.duration,
+    location: tour.location,
+    tagline: getLocalizedField(tour.tagline, locale),
+    highlights: tour.highlights
+      ?.slice(0, 3)
+      .map((h) => getLocalizedField(h, locale))
+      .join('. '),
+    price: lowestPrice,
+  };
+
   const description = tour.tagline
     ? { en: tour.tagline.en, ms: tour.tagline.ms }
     : undefined;
@@ -52,6 +77,8 @@ export async function generateMetadata({ params }) {
     locale,
     path: `/tours/${slug}`,
     image: tour.mainImageUrl,
+    pageType: 'tour-detail',
+    metadata,
   });
 }
 
@@ -81,8 +108,36 @@ export default async function TourPage({ params }) {
     console.error('Failed to fetch related tours:', err);
   }
 
+  // Generate structured data schemas
+  const organizationSchema = generateOrganizationSchema(locale);
+  const tourSchema = generateTourSchema(tour, locale);
+
+  // Build breadcrumbs
+  const breadcrumbItems = [
+    {
+      label: { en: 'Home', bm: 'Laman Utama' },
+      href: `${siteConfig.baseUrl}/${locale}`,
+    },
+    {
+      label: { en: 'Tours', bm: 'Pelancongan' },
+      href: `${siteConfig.baseUrl}/${locale}/tours`,
+    },
+    {
+      label: tour.title,
+      href: `${siteConfig.baseUrl}/${locale}/tours/${slug}`,
+    },
+  ];
+
   return (
     <div className="tour-page">
+      {/* Structured Data for SEO */}
+      <StructuredData
+        data={[organizationSchema, tourSchema]}
+        identifier="tour-detail"
+      />
+
+      {/* Breadcrumbs */}
+      <Breadcrumbs items={breadcrumbItems} locale={locale} className="container mx-auto px-4 py-4" />
       {/* Hero */}
       <section className="tour-hero relative h-[50vh] md:h-[60vh] min-h-[400px]">
         <ImageBlock
