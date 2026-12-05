@@ -96,7 +96,7 @@ export function generateOrganizationSchema(locale = 'en') {
     openingHours: 'Mo-Su 09:00-18:00',
   };
 
-  return sanitizeJsonLd(schema);
+  return schema;
 }
 
 /**
@@ -190,7 +190,7 @@ export function generateTourSchema(tour, locale = 'en') {
     };
   }
 
-  return sanitizeJsonLd(schema);
+  return schema;
 }
 
 /**
@@ -276,7 +276,7 @@ export function generateCarRentalProductSchema(vehicle, locale = 'en') {
     schema.additionalProperty = additionalProperties;
   }
 
-  return sanitizeJsonLd(schema);
+  return schema;
 }
 
 /**
@@ -323,7 +323,7 @@ export function generateServiceSchema(service, locale = 'en') {
     };
   }
 
-  return sanitizeJsonLd(schema);
+  return schema;
 }
 
 /**
@@ -347,7 +347,7 @@ export function generateBreadcrumbSchema(items, locale = 'en') {
     })),
   };
 
-  return sanitizeJsonLd(schema);
+  return schema;
 }
 
 /**
@@ -375,7 +375,7 @@ export function generateWebsiteSchema(locale = 'en') {
     },
   };
 
-  return sanitizeJsonLd(schema);
+  return schema;
 }
 
 /**
@@ -401,7 +401,7 @@ export function generateFAQSchema(questions, locale = 'en') {
     })),
   };
 
-  return sanitizeJsonLd(schema);
+  return schema;
 }
 
 /**
@@ -433,7 +433,7 @@ export function generateAggregateRatingSchema(testimonials) {
     worstRating: 1,
   };
 
-  return sanitizeJsonLd(schema);
+  return schema;
 }
 
 /**
@@ -470,7 +470,7 @@ export function generateReviewSchema(testimonial, locale = 'en') {
     schema.datePublished = (testimonial.date || testimonial._createdAt).split('T')[0];
   }
 
-  return sanitizeJsonLd(schema);
+  return schema;
 }
 
 /**
@@ -531,7 +531,7 @@ export function generateLocalBusinessSchema(locale = 'en', testimonials = null) 
     schema.aggregateRating = aggregateRating;
   }
 
-  return sanitizeJsonLd(schema);
+  return schema;
 }
 
 /**
@@ -597,7 +597,7 @@ export function generateEventSchema(event, locale = 'en') {
     };
   }
 
-  return sanitizeJsonLd(schema);
+  return schema;
 }
 
 /**
